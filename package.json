@@ -1,0 +1,12 @@
+{
+  "name": "doubleai-workspace",
+  "private": true,
+  "description": "doubleAI - Enhanced GeForce NOW desktop client with cloud features",
+  "scripts": {
+    "dev": "npm --prefix opennow-stable run dev",
+    "build": "npm --prefix opennow-stable run build",
+    "typecheck": "npm --prefix opennow-stable run typecheck",
+    "dist": "npm --prefix opennow-stable run dist",
+    "dist:signed": "npm --prefix opennow-stable run dist:signed"
+  }
+}

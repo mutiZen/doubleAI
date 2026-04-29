@@ -1,0 +1,103 @@
+{
+  "name": "doubleai-stable",
+  "version": "0.4.0",
+  "description": "doubleAI - Enhanced GeForce NOW desktop client with cloud features",
+  "author": {
+    "name": "zortos293",
+    "email": "zortos293@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/mutiZen/doubleAI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mutiZen/doubleAI.git"
+  },
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder",
+    "dist:signed": "npm run build && electron-builder",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test src/shared/gfn.test.ts src/renderer/src/lib/launchOwnership.test.ts src/renderer/src/components/GameCard.test.ts src/renderer/src/gfn/inputProtocol.test.ts src/renderer/src/gfn/webrtcClient.test.ts"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1",
+    "electron-updater": "^6.8.3",
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/discord-rpc": "^4.0.10",
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "cross-env": "^10.1.0",
+    "electron": "^41.1.1",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "react-scan": "^0.5.3",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.2",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.doubleai.stable",
+    "productName": "doubleAI",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "mutiZen",
+        "repo": "doubleAI"
+      }
+    ],
+    "icon": "../logo.png",
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "doubleAI-v${version}-setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "doubleAI-v${version}-portable-${arch}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.games",
+      "artifactName": "doubleAI-v${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "maintainer": "zortos293 <zortos293@users.noreply.github.com>",
+      "artifactName": "doubleAI-v${version}-linux-${arch}.${ext}"
+    }
+  }
+}
