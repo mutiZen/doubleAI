@@ -79,7 +79,7 @@ export async function setActivity(gameName: string, startTimestamp: Date, appId?
   try {
     await rpcClient.setActivity({
       details: gameName,
-      state: "Streaming via OpenNow",
+      state: "Streaming via AINOW",
       startTimestamp,
       instance: false,
     });
