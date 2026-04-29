@@ -1,64 +1,38 @@
-<h1 align="center">OpenNOW</h1>
+<h1 align="center">doubleAI</h1>
 
 <p align="center">
-  <img src="logo.png" alt="OpenNOW logo" width="180" />
+  <img src="logo.png" alt="doubleAI logo" width="180" />
 </p>
 
 <p align="center">
-  <strong>An open-source desktop client for GeForce NOW.</strong>
+  <strong>An enhanced open-source desktop client for GeForce NOW with advanced cloud features.</strong>
 </p>
 
 <p align="center">
-  Browse the catalog, tune your stream, and launch sessions from a community-built app.
-</p>
-
-
-
-<p align="center">
-  <a href="https://github.com/OpenCloudGaming/OpenNOW/releases">
-    <img src="https://img.shields.io/github/v/tag/OpenCloudGaming/OpenNOW?style=for-the-badge&label=Download&color=brightgreen" alt="Download">
-  </a>
-  <a href="https://testflight.apple.com/join/u1XPJKH2">
-    <img src="https://img.shields.io/badge/TestFlight-Beta-blue.svg?style=for-the-badge&logo=apple" alt="TestFlight">
-  </a>
-  <a href="https://opennow.zortos.me">
-    <img src="https://img.shields.io/badge/Docs-opennow.zortos.me-blue?style=for-the-badge" alt="Documentation">
-  </a>
-  <a href="https://github.com/OpenCloudGaming/OpenNOW/actions/workflows/auto-build.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/OpenCloudGaming/OpenNOW/auto-build.yml?style=for-the-badge&label=Auto%20Build" alt="Auto Build">
-  </a>
-  <a href="https://discord.gg/8EJYaJcNfD">
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-7289da?style=for-the-badge&logo=discord&logoColor=white" alt="Discord">
-  </a>
+  Browse the catalog, tune your stream, manage cloud sessions, and launch games from a feature-rich community-built app.
 </p>
 
 <p align="center">
-  <a href="https://github.com/OpenCloudGaming/OpenNOW/stargazers">
-    <img src="https://img.shields.io/github/stars/OpenCloudGaming/OpenNOW?style=flat-square" alt="Stars">
-  </a>
-  <a href="https://github.com/OpenCloudGaming/OpenNOW/releases">
-    <img src="https://img.shields.io/github/downloads/OpenCloudGaming/OpenNOW/total?style=flat-square" alt="Downloads">
+  <a href="https://github.com/mutiZen/doubleAI/releases">
+    <img src="https://img.shields.io/github/v/tag/mutiZen/doubleAI?style=for-the-badge&label=Download&color=brightgreen" alt="Download">
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/OpenCloudGaming/OpenNOW?style=flat-square" alt="License">
+    <img src="https://img.shields.io/github/license/mutiZen/doubleAI?style=flat-square" alt="License">
   </a>
-</p>
-
-<p align="center">
-  <img src="img.png" alt="OpenNOW application preview" />
 </p>
 
 > [!WARNING]
-> OpenNOW is under active development. Expect occasional bugs, rough edges, and platform-specific issues while the client matures.
+> doubleAI is under active development. Expect occasional bugs, rough edges, and platform-specific issues while the client matures.
 
 > [!IMPORTANT]
-> OpenNOW is an independent community project and is not affiliated with, endorsed by, or sponsored by NVIDIA. NVIDIA and GeForce NOW are trademarks of NVIDIA Corporation. You must use your own GeForce NOW account.
+> doubleAI is an independent community project and is not affiliated with, endorsed by, or sponsored by NVIDIA. NVIDIA and GeForce NOW are trademarks of NVIDIA Corporation. You must use your own GeForce NOW account.
+> This project is forked from [AINOW-GIT](https://github.com/goldodemon/AINOW-GIT), which is based on [OpenNOW](https://github.com/OpenCloudGaming/OpenNOW).
 
 ## Overview
 
-OpenNOW is a community-built Electron app for playing GeForce NOW from an open-source desktop client. The active implementation lives in [`opennow-stable/`](opennow-stable) and uses Electron, React, and TypeScript across the main, preload, and renderer processes.
+doubleAI is an enhanced Electron app for playing GeForce NOW with additional cloud gaming features. The active implementation lives in [`opennow-stable/`](opennow-stable) and uses Electron, React, and TypeScript across the main, preload, and renderer processes.
 
-The project aims to give players a transparent, customizable alternative to the official client without hiding the technical parts from contributors.
+The project builds on the OpenNOW foundation and adds advanced cloud features for a better gaming experience.
 
 ## Highlights
 
@@ -69,11 +43,20 @@ The project aims to give players a transparent, customizable alternative to the 
 - Built-in screenshots, recording, microphone controls, and controller-friendly navigation
 - Local settings storage and zero-telemetry project direction
 
+### New Cloud Features (doubleAI)
+
+- **Stream Quality Presets** - One-click presets for Low Bandwidth, Balanced, High Quality, and Ultra modes
+- **Auto-Reconnect** - Automatically reconnect to sessions after connection drops with configurable retry behavior
+- **Bandwidth Monitor** - Real-time bandwidth usage tracking with configurable limits and alerts
+- **Network Diagnostics** - Built-in network health checks including jitter, packet loss, and route analysis
+- **Session History** - Track and browse your past gaming sessions with playtime analytics
+- **Data Usage Tracking** - Monitor cumulative data consumption per session and over time
+
 ## Quick Start
 
 ### Download
 
-Grab the latest build from [GitHub Releases](https://github.com/OpenCloudGaming/OpenNOW/releases).
+Grab the latest build from [GitHub Releases](https://github.com/mutiZen/doubleAI/releases).
 
 Current packaging targets:
 
@@ -84,61 +67,6 @@ Current packaging targets:
 | macOS | `dmg`, `zip` |
 | Linux x64 | `AppImage`, `deb` |
 | Linux ARM64 | `AppImage`, `deb` |
-| iOS | `ipa` |
-
-## Settings
-
-<p align="center">
-  <img src="OpenNOW_Settings.png" alt="OpenNOW Settings" width="700" />
-</p>
-
-## Nix
-
-You'll need to add this repo into your flake.nix:
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    
-    opennow.url = "github:OpenCloudGaming/OpenNOW";
-    opennow.inputs.nixpkgs.follows = "nixpkgs";
-  };
-
-  outputs = {
-    self,
-    nixpkgs,
-    opennow,
-    ... }@inputs: {
-  };
-}
-```
-Then add the package to your configuration:
-
-```nix
-# Home-manager
-{
-  pkgs,
-  inputs,
-  ...
-}: {
-  home.packages = with pkgs; [
-    inputs.opennow.packages.${pkgs.system}.default
-  ];
-}
-```
-
-```nix
-# Nix configuration
-{
-  pkgs,
-  inputs,
-  ...
-}: {
-  environment.systemPackages = with pkgs; [
-    inputs.opennow.packages.${pkgs.system}.default
-  ];
-}
-```
 
 ### Develop Locally
 
@@ -177,17 +105,16 @@ For a fuller setup guide, see [docs/development.md](docs/development.md).
 
 - [Development Guide](docs/development.md)
 - [Contributing Guide](.github/CONTRIBUTING.md)
-- [Project Website](https://opennow.zortos.me)
 
 ## Architecture At A Glance
 
-OpenNOW is split into three Electron layers:
+doubleAI is split into three Electron layers:
 
 | Layer | Tech | Responsibility |
 | --- | --- | --- |
-| Main | Electron + Node.js | OAuth, CloudMatch/session orchestration, signaling, caching, local file handling |
+| Main | Electron + Node.js | OAuth, CloudMatch/session orchestration, signaling, caching, local file handling, cloud features |
 | Preload | Electron `contextBridge` | Safe IPC bridge between the app shell and UI |
-| Renderer | React + TypeScript | Login flow, browsing, settings, WebRTC playback, diagnostics, controls |
+| Renderer | React + TypeScript | Login flow, browsing, settings, WebRTC playback, diagnostics, controls, cloud dashboard |
 
 The code lives under [`opennow-stable/src/`](opennow-stable/src), with shared TypeScript types and IPC contracts in [`opennow-stable/src/shared/`](opennow-stable/src/shared).
 
@@ -203,26 +130,12 @@ Contributions are welcome. If you want to help:
 
 ### Is this the official GeForce NOW client?
 
-No. OpenNOW is a third-party, community-maintained client.
+No. doubleAI is a third-party, community-maintained client.
 
-### Does OpenNOW collect telemetry?
+### Does doubleAI collect telemetry?
 
 The current project direction is zero telemetry. Settings and media stay on the local machine, and authentication is performed against NVIDIA services.
 
-### What happened to the earlier Tauri/Rust version?
-
-The active client in this repository is the Electron-based app in [`opennow-stable/`](opennow-stable).
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=OpenCloudGaming%2FOpenNOW&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=OpenCloudGaming/OpenNOW&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=OpenCloudGaming/OpenNOW&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=OpenCloudGaming/OpenNOW&type=date&legend=top-left" />
- </picture>
-</a>
-
 ## License
 
-OpenNOW is licensed under the [MIT License](LICENSE).
+doubleAI is licensed under the [MIT License](LICENSE).

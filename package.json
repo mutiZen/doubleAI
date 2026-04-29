@@ -1,7 +1,7 @@
 {
-  "name": "opennow-workspace",
+  "name": "doubleai-workspace",
   "private": true,
-  "description": "OpenNOW Electron workspace",
+  "description": "doubleAI - Enhanced GeForce NOW desktop client with cloud features",
   "scripts": {
     "dev": "npm --prefix opennow-stable run dev",
     "build": "npm --prefix opennow-stable run build",

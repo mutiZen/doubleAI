@@ -858,6 +858,14 @@ export function App(): JSX.Element {
     enableCloudGsync: false,
     discordRichPresence: false,
     autoCheckForUpdates: true,
+    streamPreset: "balanced",
+    autoReconnectEnabled: false,
+    autoReconnectMaxRetries: 5,
+    bandwidthMonitorEnabled: false,
+    bandwidthMonthlyCapGb: 0,
+    bandwidthWarnAtPercent: 80,
+    sessionHistoryEnabled: true,
+    sessionHistoryMaxEntries: 500,
   });
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [codecResults, setCodecResults] = useState<CodecTestResult[] | null>(() => loadStoredCodecResults());
