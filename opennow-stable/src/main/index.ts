@@ -385,7 +385,7 @@ class DiscordStatusMonitor {
 const discordMonitor = new DiscordStatusMonitor();
 
 function getScreenshotDirectory(): string {
-  return join(app.getPath("pictures"), "OpenNOW", "Screenshots");
+  return join(app.getPath("pictures"), "AINOW", "Screenshots");
 }
 
 async function ensureScreenshotDirectory(): Promise<string> {
@@ -535,7 +535,7 @@ interface ActiveRecording {
 const activeRecordings = new Map<string, ActiveRecording>();
 
 function getRecordingsDirectory(): string {
-  return join(app.getPath("pictures"), "OpenNOW", "Recordings");
+  return join(app.getPath("pictures"), "AINOW", "Recordings");
 }
 
 function getThumbnailCacheDirectory(): string {
@@ -1755,7 +1755,7 @@ function registerIpcHandlers(): void {
     if (typeof rawFp !== "string") return null;
     if (rawFp.length > 4096) return null;
     try {
-      const allowedRoot = resolve(join(app.getPath("pictures"), "OpenNOW"));
+      const allowedRoot = resolve(join(app.getPath("pictures"), "AINOW"));
       const fpResolved = resolve(rawFp);
       const allowedRootReal = await realpath(allowedRoot).catch(() => allowedRoot);
       const fpReal = await realpath(fpResolved).catch(() => fpResolved);
@@ -1805,7 +1805,7 @@ function registerIpcHandlers(): void {
     const rawFp = payload?.filePath;
     if (typeof rawFp !== "string") return;
     try {
-      const allowedRoot = resolve(join(app.getPath("pictures"), "OpenNOW"));
+      const allowedRoot = resolve(join(app.getPath("pictures"), "AINOW"));
       const fpResolved = resolve(rawFp);
       const allowedRootReal = await realpath(allowedRoot).catch(() => allowedRoot);
       const fpReal = await realpath(fpResolved).catch(() => fpResolved);

@@ -1,7 +1,7 @@
 import { Client } from "discord-rpc";
 
 /**
- * Discord Application ID for OpenNOW.
+ * Discord Application ID for AINOW.
  * Register an application at https://discord.com/developers/applications
  * and paste its Client ID here.
  */

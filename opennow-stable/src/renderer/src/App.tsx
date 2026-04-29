@@ -3344,7 +3344,7 @@ export function App(): JSX.Element {
               You&apos;re about to remove every saved account from this device and return to guest mode.
             </p>
             <p className="logout-confirm-subtext">
-              Your cloud session data stays on the service. This just clears local OpenNOW account sessions.
+              Your cloud session data stays on the service. This just clears local AINOW account sessions.
             </p>
             <div className="logout-confirm-actions">
               <button

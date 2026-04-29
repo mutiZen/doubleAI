@@ -256,11 +256,11 @@ const microphoneModeOptions: Array<{ value: MicrophoneMode; label: string }> = [
 function getMicrophonePermissionError(result: MicrophonePermissionResult): string {
   switch (result.status) {
     case "denied":
-      return "Microphone access was denied. Enable microphone access for OpenNOW in System Settings → Privacy & Security → Microphone.";
+      return "Microphone access was denied. Enable microphone access for AINOW in System Settings → Privacy & Security → Microphone.";
     case "restricted":
-      return "Microphone access is restricted by macOS and cannot be enabled from OpenNOW.";
+      return "Microphone access is restricted by macOS and cannot be enabled from AINOW.";
     case "unknown":
-      return "Unable to determine microphone permission status. Check macOS microphone privacy settings for OpenNOW.";
+      return "Unable to determine microphone permission status. Check macOS microphone privacy settings for AINOW.";
     default:
       return "Microphone access is not available.";
   }
@@ -923,7 +923,7 @@ export function SettingsPage({ settings, regions, onSettingChange, codecResults,
 
         if (!cancelled) {
           const message = err instanceof DOMException && err.name === "NotAllowedError"
-            ? "Microphone access was denied. Allow access for OpenNOW and try again."
+            ? "Microphone access was denied. Allow access for AINOW and try again."
             : "Unable to access microphone devices right now.";
           setMicrophonePermissionError(message);
           setMicrophoneDevices([]);
@@ -1379,8 +1379,8 @@ export function SettingsPage({ settings, regions, onSettingChange, codecResults,
           <Heart size={18} />
         </div>
         <div className="settings-thanks-hero-copy">
-          <h2>Thanks for helping OpenNOW grow</h2>
-          <p>OpenNOW is shaped by contributors building the client and supporters backing the project behind the scenes.</p>
+          <h2>Thanks for helping AINOW grow</h2>
+          <p>AINOW is shaped by contributors building the client and supporters backing the project behind the scenes.</p>
         </div>
       </section>
 
@@ -1402,7 +1402,7 @@ export function SettingsPage({ settings, regions, onSettingChange, codecResults,
             <Users size={18} />
             <div>
               <h2>Contributors</h2>
-              <p className="settings-section-subtitle">People improving OpenNOW in code, fixes, and features.</p>
+              <p className="settings-section-subtitle">People improving AINOW in code, fixes, and features.</p>
             </div>
           </div>
           {thanksLoadState === "loading" && !thanksData ? (
@@ -2587,7 +2587,7 @@ export function SettingsPage({ settings, regions, onSettingChange, codecResults,
                   <div className="settings-row">
                     <label className="settings-label">
                       Hide Server Selector
-                      <span className="settings-hint">Skip the free-tier server selection dialog and always launch with OpenNOW's default routing.</span>
+                      <span className="settings-hint">Skip the free-tier server selection dialog and always launch with AINOW's default routing.</span>
                     </label>
                     <label className="settings-toggle">
                       <input
@@ -3178,10 +3178,10 @@ export function SettingsPage({ settings, regions, onSettingChange, codecResults,
                 <label className="settings-label settings-label--wrap">
                   Automatically Check for Updates
                   <span className="settings-hint">
-                    When on, packaged builds check GitHub Releases in the background after startup and periodically while OpenNOW is running.
+                    When on, packaged builds check GitHub Releases in the background after startup and periodically while AINOW is running.
                   </span>
                   <span className="settings-hint">
-                    When off, OpenNOW stays on the current version unless you use the manual update buttons below.
+                    When off, AINOW stays on the current version unless you use the manual update buttons below.
                   </span>
                 </label>
                 <label className="settings-toggle">
